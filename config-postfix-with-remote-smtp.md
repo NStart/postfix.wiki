@@ -47,4 +47,31 @@ tail -f  /var/log/maillog
 ### 五、邮件发送没有kdim签名？
 需要在远程邮件发送服务器上安装kdim扩展
 
+### 六：不知道本机用什么软件发送邮件？
+查看端口被哪个进程占用，得到进程pid 2996
+## lsof -i:25        
+ps -ef | grep 2996
+得出发邮件程序为postfix
+root      2996     1  0 Aug19 ?        00:00:46 /usr/libexec/postfix/master
+## 查看网关状态：
+netstat -na|grep 25   
+
+red hat不支持lsof.
+## 查看端口占用情况命令：
+方法一：
+ps -ef |grep 80  
+方法二：
+netstat -anp |grep :80  
+方式三：
+lsof -i:80  
+
+方式四：
+netstat -tunlp |grep :80  
+
+方式五：
+netstat -an |grep :80  
+
+
+查看安装的包
+rpm -qa | grep 包名
 
